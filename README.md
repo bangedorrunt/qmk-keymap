@@ -29,7 +29,13 @@ The `SYM` layer remains defined in the shared keymap, but `A` and `;` no longer 
 mise exec -- qmk compile -kb keychron/k2_pro/ansi/rgb -km getreuer
 ```
 
-To enter bootloader mode, hold `Fn` and tap `Esc` (`QK_BOOT` on the Fn layer).
+Flash the K3 Pro with the helper script:
+
+```sh
+./install-k3-pro.sh
+```
+
+To enter bootloader mode with this keymap installed, hold `Fn` and tap `Esc` (`QK_BOOT` on the Fn layer). With stock firmware, hold `Esc` while you move the mode switch from Off to Cable.
 
 ## Howto configure your build targets
 

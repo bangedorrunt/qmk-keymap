@@ -6,6 +6,7 @@ BUILD/LINT/TEST COMMANDS
 - Install project tools: `mise install`
 - Build specific target: `mise exec -- qmk compile -kb keychron/k3_pro/ansi/rgb -km getreuer`
 - Build all userspace targets: `mise exec -- qmk userspace-compile`
+- Build and flash K3 Pro: `./install-k3-pro.sh`
 - Build with make: `mise exec -- make keychron/k3_pro/ansi/rgb:getreuer`
 - Lint/format code: `clang-format -style=file -i file.c` or use `treefmt`
 - Test format check: `clang-format -style=file -dry-run -Werror file.c`
@@ -35,6 +36,7 @@ REPOSITORY STRUCTURE
 ├── keychron_84_keymap.c     # Shared 6-layer 84-key keymap
 ├── rules.mk                 # Global build configuration
 ├── qmk.json                 # Build targets configuration
+├── install-k3-pro.sh        # Build and flash helper for the K3 Pro
 ├── mise.toml                # Project-pinned QMK CLI and ARM GCC toolchain
 ├── Makefile                 # Build system entry point
 └── README.md                # Setup and keymap documentation
