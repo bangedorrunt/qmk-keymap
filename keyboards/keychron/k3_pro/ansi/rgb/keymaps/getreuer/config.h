@@ -2,5 +2,5 @@
 
 #include "bangedorrunt.h"
 
+#undef DYNAMIC_KEYMAP_LAYER_COUNT
 #define DYNAMIC_KEYMAP_LAYER_COUNT 8
-#define CAPS_WORD_TOGGLE_KEY

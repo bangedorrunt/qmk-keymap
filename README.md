@@ -2,6 +2,35 @@
 
 This is a template repository which allows for an external set of QMK keymaps to be defined and compiled. This is useful for users who want to maintain their own keymaps without having to fork the [main QMK repository](https://github.com/qmk/qmk_firmware). You must still fork the main QMK repository if writing firmware for a *new* keyboard.
 
+## Keymap and project setup
+
+This repository builds the `getreuer` keymap for four Keychron ANSI RGB boards:
+
+- `keychron/k3_pro/ansi/rgb`
+- `keychron/k2_pro/ansi/rgb`
+- `keychron/k2_version_3/ansi/rgb`
+- `keychron/k2_max/ansi/rgb`
+
+All four targets use the shared six-layer 84-key keymap in `keychron_84_keymap.c`.
+
+Home row hold functions:
+
+- `A` and `;`: Option/Alt (`LALT_T`, `RALT_T`)
+- `S` and `L`: Shift (`LSFT_T`, `RSFT_T`)
+- `D` and `K`: Cmd/GUI
+- `F` and `J`: Ctrl
+- `V`: NUM layer (`LT(NUM, KC_V)`)
+
+The `SYM` layer remains defined in the shared keymap, but `A` and `;` no longer open it.
+
+`mise.toml` pins the QMK CLI and the ARM GCC toolchain for this project. Run `mise install` in the repository root. Run QMK commands through mise, for example:
+
+```sh
+mise exec -- qmk compile -kb keychron/k2_pro/ansi/rgb -km getreuer
+```
+
+To enter bootloader mode, hold `Fn` and tap `Esc` (`QK_BOOT` on the Fn layer).
+
 ## Howto configure your build targets
 
 1. Run the normal `qmk setup` procedure if you haven't already done so -- see [QMK Docs](https://docs.qmk.fm/#/newbs) for details.

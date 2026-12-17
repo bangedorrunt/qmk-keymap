@@ -1,6 +1,9 @@
 {
     "userspace_version": "1.0",
     "build_targets": [
-        ["keychron/k3_pro/ansi/rgb", "getreuer"]
+        ["keychron/k3_pro/ansi/rgb", "getreuer"],
+        ["keychron/k2_pro/ansi/rgb", "getreuer"],
+        ["keychron/k2_version_3/ansi/rgb", "getreuer"],
+        ["keychron/k2_max/ansi/rgb", "getreuer"]
     ]
 }
