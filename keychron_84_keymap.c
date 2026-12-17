@@ -7,7 +7,7 @@
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [MAC_BASE] = LAYOUT_ansi_84(
-     CW_TOGG,  KC_BRID,  KC_BRIU,  KC_MCTL,  KC_LPAD,  UG_VALD,  UG_VALU,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,    KC_VOLU,  KC_SNAP,  KC_DEL,   UG_NEXT,
+     CW_TOGG,  KC_BRMD,  KC_BRMU,  KC_MCTL,  KC_LPAD,  UG_VALD,  UG_VALU,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,    KC_VOLU,  KC_SNAP,  KC_DEL,   UG_NEXT,
      KC_GRV,   KC_1,     KC_2,     KC_3,     KC_4,     KC_5,     KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     KC_MINS,    KC_EQL,   KC_BSPC,            KC_PGUP,
      KC_TAB,   KC_Q,     NAV_W,    KC_E,     KC_R,     KC_T,     KC_Y,     KC_U,     KC_I,     KC_O,     KC_P,     KC_LBRC,    KC_RBRC,  KC_BSLS,            KC_PGDN,
      HYPR_ESC, HRM_A,    HRM_S,    HRM_D,    HRM_F,    KC_G,     KC_H,     HRM_J,    HRM_K,    HRM_L,    HRM_SCLN, KC_QUOT,              KC_ENT,             KC_HOME,
@@ -39,7 +39,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      KC_TRNS,  KC_TRNS,  KC_TRNS,                                KC_TRNS,                                KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS),
 
 [SYM] = LAYOUT_ansi_84(
-     KC_ESC,   KC_BRID,  KC_BRIU,  KC_MCTL,  KC_LPAD,  UG_VALD,  UG_VALU,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,  KC_VOLU,  KC_SNAP,  KC_DEL,   UG_NEXT,
+     KC_ESC,   KC_BRMD,  KC_BRMU,  KC_MCTL,  KC_LPAD,  UG_VALD,  UG_VALU,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,  KC_VOLU,  KC_SNAP,  KC_DEL,   UG_NEXT,
      KC_TRNS,  C(KC_Z),  C(KC_V),  C(KC_A),  C(KC_C),  C(KC_X),  C(KC_PGUP), KC_PGDN, KC_PGUP, C(KC_PGDN), KC_TRNS, KC_MINS, KC_EQL, KC_BSPC,            KC_NO,
      KC_TRNS,  KC_TRNS,  KC_LABK,  KC_RABK,  KC_BSLS,  KC_PIPE,  KC_LBRC,  KC_RBRC,  KC_LCBR,  KC_RCBR,  KC_PERC,  KC_TRNS,  KC_NO,    KC_NO,              KC_NO,
      HYPR_ESC, KC_EXLM,  KC_MINS,  KC_PLUS,  KC_EQL,   KC_AMPR,  KC_HASH,  KC_EQL,   KC_LPRN,  KC_RPRN,  KC_GRV,   KC_TRNS,            KC_ENT,             KC_HOME,
