@@ -33,12 +33,16 @@ class HrmLive : public TestFixture {
    protected:
     TestDriver                 driver;
     std::vector<report_keyboard_t> captured;
+    std::vector<uint32_t>      captured_t;
     std::map<char, KeymapKey>  keys;
 
     void SetUp() override {
         EXPECT_CALL(driver, send_keyboard_mock(_))
             .Times(AnyNumber())
-            .WillRepeatedly(Invoke([this](report_keyboard_t& r) { captured.push_back(r); }));
+            .WillRepeatedly(Invoke([this](report_keyboard_t& r) {
+                captured.push_back(r);
+                captured_t.push_back(timer_read32());
+            }));
         EXPECT_CALL(driver, send_nkro_mock(_)).Times(AnyNumber());
         EXPECT_CALL(driver, send_mouse_mock(_)).Times(AnyNumber());
         EXPECT_CALL(driver, send_extra_mock(_)).Times(AnyNumber());
@@ -104,6 +108,30 @@ class HrmLive : public TestFixture {
         keys.at(' ').release();
         idle_for(300);
         captured.clear();
+        captured_t.clear();
+    }
+
+    // longest continuous span (ms) a keycode spends in reports since last clear;
+    // past the host's initial repeat delay the host starts repeating it.
+    unsigned max_hold_ms(uint8_t kc) const {
+        unsigned best = 0;
+        bool     present = false;
+        uint32_t start = 0;
+        for (size_t i = 0; i < captured.size(); ++i) {
+            bool now = false;
+            for (uint8_t k : captured[i].keys) {
+                if (k == kc) now = true;
+            }
+            if (now && !present) {
+                start = captured_t[i];
+                present = true;
+            } else if (!now && present) {
+                best = std::max(best, (unsigned)(captured_t[i] - start));
+                present = false;
+            }
+        }
+        if (present && !captured_t.empty()) best = std::max(best, (unsigned)(captured_t.back() - start));
+        return best;
     }
 
     void press(char c) {
@@ -456,6 +484,106 @@ TEST_F(HrmLive, regression_fast_has_and_was_rollover) {
         EXPECT_EQ(typed(), s);
         EXPECT_FALSE(any_report_with_key_and_mods(KC_A, MOD_BIT(KC_LSFT)));
     }
+}
+
+TEST_F(HrmLive, regression_bas_lifo_space) {
+    // realistic fast roll: b(0-30) a(70-290) s(130-210) space(230-320), a LIFO-last
+    prime();
+    press('b');
+    idle(30);
+    release('b');
+    idle(40);
+    press('a');  // tap-flow converts (idle < 100ms since b)
+    idle(60);
+    press('s');
+    idle(80);
+    release('s');
+    idle(20);
+    press(' ');
+    idle(60);
+    release('a');
+    idle(30);
+    release(' ');
+    idle(50);
+    EXPECT_EQ(typed(), "bas ");
+    EXPECT_LT(max_hold_ms(KC_A), 200u) << "A sat in reports -> host auto-repeat";
+}
+
+TEST_F(HrmLive, regression_bas_a_release_queued) {
+    // b(0-80) a(100-300) s(210-360) space(320-370): a release queues behind pending s
+    prime();
+    press('b');
+    idle(80);
+    release('b');
+    idle(20);
+    press('a');  // converted
+    idle(110);
+    press('s');  // idle > 65ms: not converted, pending in core
+    idle(90);
+    release('a');
+    idle(20);
+    press(' ');
+    idle(40);
+    release('s');
+    idle(10);
+    release(' ');
+    idle(50);
+    EXPECT_EQ(typed(), "bas ");
+    EXPECT_LT(max_hold_ms(KC_A), 200u) << "A sat in reports -> host auto-repeat";
+}
+
+TEST_F(HrmLive, opposite_linger_still_taps) {
+    prime();
+    press('c');
+    idle(30);
+    release('c');
+    idle(30);
+    press('a');  // converted
+    idle(60);
+    press('n');
+    idle(80);
+    release('n');
+    idle(120);
+    release('a');  // lingers past n's release (opposite hand)
+    idle(50);
+    EXPECT_EQ(typed(), "can");
+}
+
+TEST_F(HrmLive, held_settled_tap_releases_early) {
+    // converted tap held down: letter leaves reports ~100ms after emission
+    keys.at(' ').press();
+    run_one_scan_loop();
+    idle_for(2);
+    keys.at(' ').release();
+    idle_for(30);
+    captured.clear();
+    captured_t.clear();
+    press('a');
+    idle(300);
+    release('a');
+    idle(50);
+    EXPECT_EQ(typed(), "a");
+    EXPECT_LT(max_hold_ms(KC_A), 200u);
+    EXPECT_FALSE(any_report_with_mods(MOD_BIT(KC_LALT)));
+
+    // chordal-settled tap held down after settle: same cap applies
+    prime();
+    press('a');
+    idle(30);
+    press('s');
+    idle(60);
+    release('s');
+    idle(200);
+    release('a');
+    idle(50);
+    EXPECT_EQ(typed(), "as");
+    EXPECT_LT(max_hold_ms(KC_A), 200u);
+}
+
+TEST_F(HrmLive, double_letters_staccato) {
+    prime();
+    type_text("aabbssddffjjkkll", 120, 0);
+    EXPECT_EQ(typed(), "aabbssddffjjkkll");
 }
 
 TEST_F(HrmLive, pangrams_at_human_speeds) {
