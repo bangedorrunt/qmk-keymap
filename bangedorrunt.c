@@ -122,11 +122,13 @@ uint16_t get_tap_flow(uint16_t keycode, keyrecord_t* record,
 #endif
 
 bool get_speculative_hold(uint16_t keycode, keyrecord_t* record) {
-  // ctrl only: speculative shift/alt/gui flashes leak onto held letters
-  // (shift repeats capitals, alt types dead keys on macos).
+  // ctrl+shift only: instant mods for chords/clicks; alt/gui flashes type
+  // dead keys or open menus. held-tap cap below bounds shift leaks to taps.
   switch (keycode) {
     case HRM_F:
     case HRM_J:
+    case HRM_S:
+    case HRM_L:
       return true;
   }
   return false;  // disable otherwise.

@@ -275,7 +275,7 @@ TEST_F(HrmLive, isolated_taps_slow) {
     }
 }
 
-TEST_F(HrmLive, speculative_only_ctrl_is_immediate) {
+TEST_F(HrmLive, speculative_ctrl_shift_immediate) {
     struct Case {
         char    c;
         uint8_t mod;
@@ -292,8 +292,8 @@ TEST_F(HrmLive, speculative_only_ctrl_is_immediate) {
         size_t mark = captured.size();
         press(tc.c);
         bool   immediate = any_report_with_mods(tc.mod, mark);
-        bool   ctrl_only = (tc.c == 'f' || tc.c == 'j');
-        EXPECT_EQ(immediate, ctrl_only) << "key " << tc.c;
+        bool   expected_instant = (tc.c == 'f' || tc.c == 'j' || tc.c == 's' || tc.c == 'l');
+        EXPECT_EQ(immediate, expected_instant) << "key " << tc.c;
         release(tc.c);
         idle(50);
     }
@@ -464,6 +464,7 @@ TEST_F(HrmLive, regression_fast_as_after_space) {
     keys.at(' ').release();
     idle_for(40);
     captured.clear();
+    captured_t.clear();
     press('a');
     idle(30);
     press('s');
@@ -473,7 +474,9 @@ TEST_F(HrmLive, regression_fast_as_after_space) {
     release('s');
     idle(50);
     EXPECT_EQ(typed(), "as");
-    EXPECT_FALSE(any_report_with_key_and_mods(KC_A, MOD_BIT(KC_LSFT)));
+    // speculative shift may pair with A transiently, but the held-tap cap
+    // must keep A in reports well under the host repeat delay
+    EXPECT_LT(max_hold_ms(KC_A), 200u);
 }
 
 TEST_F(HrmLive, regression_fast_has_and_was_rollover) {
@@ -482,7 +485,7 @@ TEST_F(HrmLive, regression_fast_has_and_was_rollover) {
         prime();
         type_text(s, 160, 1);
         EXPECT_EQ(typed(), s);
-        EXPECT_FALSE(any_report_with_key_and_mods(KC_A, MOD_BIT(KC_LSFT)));
+        EXPECT_LT(max_hold_ms(KC_A), 200u);
     }
 }
 

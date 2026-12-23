@@ -10,7 +10,7 @@ Covers: isolated taps, all HRM ordered pairs, deep rollover triples,
 pangrams at 6 speeds in both modes, alphabet, jitter runs, settled and
 fast mod chords for every HRM, layer-tap digits, quick-tap repeat
 (J repeats, A does not), tap-flow speed bump, double letters, the
-fast-`as` regression (no report may pair `KC_A` with Shift), and the
+fast-`as` regression (typed text exact, `KC_A` report time <200ms), and the
 `bas`+space regressions: same-hand LIFO release and A-release queued
 behind pending S must keep `A` in reports <200 ms (host repeat) while
 still typing correctly, including opposite-hand linger (`can`).
@@ -26,5 +26,6 @@ make -C ~/tools/keychron-firmware test:hrm_live ALLOW_WARNINGS=yes \
 
 `ALLOW_WARNINGS`/`EXTRAFLAGS` work around host Clang 21 rejecting
 pre-existing QMK test-harness code; they do not touch the code under test.
-With the pre-fix `get_speculative_hold()` (all HRMs), the speculative and
-regression tests fail; with Ctrl-only speculative they pass.
+With speculative hold on Alt/Gui too, the speculative test fails; the
+Ctrl+Shift set passes. With the held-tap report cap removed, the
+`bas`/fast-`as` duration assertions fail.
