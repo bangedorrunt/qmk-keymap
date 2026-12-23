@@ -77,14 +77,14 @@ static uint16_t get_flow_tap_term_for(uint16_t keycode, uint16_t prev_keycode,
     switch (keycode) {
       case HRM_F:
       case HRM_J:
+      case HRM_S:
+      case HRM_L:
       case NAV_W:
       case NUM_V:
         return term - 35;  // shorter timeout otherwise
       case HRM_A:
-      case HRM_S:
       case HRM_D:
       case HRM_K:
-      case HRM_L:
       case HRM_SCLN:
         return term;  // longer timeout otherwise.
     }
@@ -122,17 +122,11 @@ uint16_t get_tap_flow(uint16_t keycode, keyrecord_t* record,
 #endif
 
 bool get_speculative_hold(uint16_t keycode, keyrecord_t* record) {
-  switch (keycode) {  // enable speculative holding for these keys.
-    case HRM_A:
-    case HRM_S:
-    case HRM_D:
+  // ctrl only: speculative shift/alt/gui flashes leak onto held letters
+  // (shift repeats capitals, alt types dead keys on macos).
+  switch (keycode) {
     case HRM_F:
     case HRM_J:
-    case HRM_K:
-    case HRM_L:
-    case HRM_SCLN:
-    case NUM_V:
-    case NAV_W:
       return true;
   }
   return false;  // disable otherwise.
