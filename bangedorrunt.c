@@ -215,7 +215,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
   if (record->event.pressed) {
     switch (keycode) {
       case USRNAME:
-        SEND_STRING_DELAY("bangedorrunt", TAP_CODE_DELAY);
+        SEND_STRING_DELAY("bangedorrunt", 5);
         return false;
     }
   }

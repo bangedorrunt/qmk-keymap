@@ -1,8 +1,11 @@
 #pragma once
 
-// unfortunately, some applications drop or misorder fast key events. this is a
-// partial fix to slow down the rate at which macros are sent.
-#define TAP_CODE_DELAY 5
+// 0: core waits TAP_CODE_DELAY on every tap-hold tap release, stalling the
+// matrix scan; back-to-back reports are fine on macos. the username macro
+// keeps its own explicit 5ms delay in bangedorrunt.c.
+#define TAP_CODE_DELAY 0
+// release defer window for asym_eager_defer_pk (presses report instantly).
+#define DEBOUNCE 5
 
 // tap-hold configuration for home row mods.
 #define TAPPING_TERM 240
